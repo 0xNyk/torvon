@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- npm dependency files: `package.json`, `package-lock.json` and `npm-shrinkwrap.json` (lock file versions 2 and 3) are read against a built-in list of cryptographic libraries.
+- Post-quantum and hybrid use in TypeScript and JavaScript: Node `ml-kem`, `ml-dsa` and `slh-dsa` key types, `crypto.encapsulate` and `crypto.decapsulate`, Web Crypto post-quantum and hybrid names, `@noble/post-quantum`, and the libsodium post-quantum and hybrid KEM functions (`crypto_kem_mlkem768_*`, `crypto_kem_*`).
+- Rules for third-party JavaScript libraries: node-forge, elliptic, @noble/curves, tweetnacl, libsodium, node-rsa, jsrsasign, openpgp, ssh2 and selfsigned. libsodium is recognized through `libsodium-wrappers` and `libsodium-wrappers-sumo`. Each rule fires only in a file that imports the library; the older node-forge digest rules still match any receiver named `forge`.
+- JWE key management algorithms (`RSA1_5`, `RSA-OAEP*`, `ECDH-ES*`) in jose headers, options and key imports.
+
+### Changed
+
+- In TypeScript and JavaScript, track, status and primitive follow the algorithm name a rule matched, for Node key types, `createECDH`, Web Crypto algorithm names and RSA encryption. Assets whose primitive changed get new `bom-ref` values.
+- `createECDH` is reported by `ecdh-key-agreement-*` instead of `elliptic-curve-*`, and `privateEncrypt` and `publicDecrypt` by `rsa-private-key-operation-*`.
+- `forge-rsa-key-size-*` reports the algorithm `RSA` instead of `unspecified`, and needs an import of node-forge.
+
+### Fixed
+
+- Web Crypto algorithm objects with a second named value were missed.
+
 ## [0.1.1](https://github.com/TorvonHQ/torvon/compare/v0.1.0...v0.1.1) - 2026-12-09
 
 ### Features

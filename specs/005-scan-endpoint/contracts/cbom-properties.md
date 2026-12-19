@@ -22,6 +22,7 @@ All names are public contract (constitution VII). All are additive; `torvon:cont
 | `torvon:terminator-kind` | same | `cdn`, `reverse-proxy`, `cloud-load-balancer`, absent when unknown |
 | `torvon:terminator-evidence:<n>` | same | evidence rule id |
 | `torvon:origin-not-measured` | same | `true` when the terminator is a recognized CDN or reverse proxy |
+| `torvon:rsa-key-transport` | same, measured targets | `accepted`, `not-accepted` or `not-measured` |
 | `torvon:client-auth-requested` | same | `true` when the server asked for a client certificate |
 | `torvon:other-address:<n>` | same | an address not measured |
 
@@ -42,4 +43,4 @@ Certificate DER or PEM, public or private key bytes, signature bytes, raw server
 
 ## Findings
 
-`rule-id` values (stable, listed in `taxonomy.toml`): `kx-rsa-key-transport`, `kx-classical-only`, `kx-deprecated-draft`, `kx-legacy-protocol`, `kx-hybrid-mlkem`, `kx-pure-mlkem`, `kx-large-client-hello`, `cert-classical-key`, `cert-post-quantum-key`. The finding place is `endpoint`, written as `torvon:finding:<n>:endpoint` instead of `file`/`line`. `torvon validate` accepts either place and rejects a finding with both or neither.
+`rule-id` values (stable, listed in `taxonomy.toml`): `kx-rsa-key-transport`, `kx-classical-only`, `kx-legacy-protocol`, `kx-hybrid-mlkem`, `kx-pure-mlkem`, `kx-large-client-hello`, `cert-classical-key`, `cert-post-quantum-key`. The finding place is `endpoint`, written as `torvon:finding:<n>:endpoint` instead of `file`/`line`. `torvon validate` accepts either place and rejects a finding with both or neither.

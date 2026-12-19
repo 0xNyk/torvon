@@ -1,68 +1,59 @@
 # The key exchange groups the endpoint scan probes, in probe order.
 # wire_id: IANA "TLS Supported Groups" registry. phase: the release that probes the group.
-# probe: "rustls" completes a handshake, "first-reply" reads the server's first answer only.
+# probe: "rustls" completes a handshake, "never" lists a group that is only reported as not measured.
 
 [[group]]
 name = "X25519MLKEM768"
 wire_id = 0x11EC
 class = "hybrid-mlkem"
-phase = 1
 probe = "rustls"
 
 [[group]]
 name = "SecP256r1MLKEM768"
 wire_id = 0x11EB
 class = "hybrid-mlkem"
-phase = 1
 probe = "rustls"
 
 [[group]]
 name = "SecP384r1MLKEM1024"
 wire_id = 0x11ED
 class = "hybrid-mlkem"
-phase = 1
 probe = "rustls"
 
 [[group]]
 name = "MLKEM768"
 wire_id = 0x0201
 class = "pure-mlkem"
-phase = 1
 probe = "rustls"
 
 [[group]]
 name = "MLKEM1024"
 wire_id = 0x0202
 class = "pure-mlkem"
-phase = 1
 probe = "rustls"
 
 [[group]]
 name = "X25519Kyber768Draft00"
 wire_id = 0x6399
 class = "draft"
-phase = 2
-probe = "first-reply"
+probe = "never"
 
 [[group]]
 name = "X25519"
 wire_id = 0x001D
 class = "classical"
-phase = 1
 probe = "rustls"
 
 [[group]]
 name = "secp256r1"
 wire_id = 0x0017
 class = "classical"
-phase = 1
 probe = "rustls"
 
 [[group]]
 name = "secp384r1"
 wire_id = 0x0018
 class = "classical"
-phase = 1
 probe = "rustls"
 
 # An offer modelled on a browser's, in Torvon's order of preference.
